@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!--
+  Only gateway-core and gateway-spi are checked with this file: those modules must
+  log through slf4j and never write to stdout/stderr on their own. The CLI is the
+  rendering layer and is allowed to write to the streams it is given.
+-->
+<module name="Checker">
+  <property name="charset" value="UTF-8"/>
+  <property name="severity" value="error"/>
+
+  <module name="RegexpSingleline">
+    <property name="format" value="\bSystem\.(out|err)\b"/>
+    <property name="message" value="core and spi must not use System.out/err; use slf4j"/>
+  </module>
+</module>
