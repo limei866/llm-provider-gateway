@@ -1,0 +1,13 @@
+version: 1
+pluginsDir: plugins
+defaultProvider: mock
+requestTimeoutMs: 3000
+maxRetries: 0
+providers:
+  mock:
+    enabled: true
+    delayMs: 0
+    failMode: none
+  completion:
+    enabled: true
+    endpoint: http://127.0.0.1:8099/v1/completions

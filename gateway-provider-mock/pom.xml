@@ -12,4 +12,7 @@
 
   <artifactId>gateway-provider-mock</artifactId>
   <packaging>jar</packaging>
+  <dependencies>
+    <dependency><groupId>io.llmgw</groupId><artifactId>gateway-spi</artifactId></dependency>
+  </dependencies>
 </project>

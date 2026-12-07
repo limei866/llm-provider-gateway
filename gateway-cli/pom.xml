@@ -12,4 +12,10 @@
 
   <artifactId>gateway-cli</artifactId>
   <packaging>jar</packaging>
+  <dependencies>
+    <dependency><groupId>io.llmgw</groupId><artifactId>gateway-core</artifactId></dependency>
+    <dependency><groupId>io.llmgw</groupId><artifactId>gateway-provider-mock</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>info.picocli</groupId><artifactId>picocli</artifactId></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId></dependency>
+  </dependencies>
 </project>
