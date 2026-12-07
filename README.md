@@ -166,18 +166,18 @@ Checkstyle 已由 A 侧绑定 verify：缩进、行宽、无通配 import、末�
 
 主要修改经“问题→分支→PR→实际 Review→处理/回应→复核→合并”。A 审查 B，B 审查 A；至少一条具体意见涉及行为、边界、失败、测试或扩展接口。不能仅以“注释清楚”或 LGTM 代替。遵守仓库已有分支保护，不直接推 main。
 
-A 侧已有 [PR #23](https://github.com/limei866/llm-provider-gateway/pull/23) 和基线 CI；既有 Review 主要涉及注释，仍需补充任务书要求的具体行为审查。B 侧工作位于 feat/gw-b-providers，代码提交记录见本分支 Git 历史；PR 和实际审查结果以 GitHub 记录为准，不预填审查结论。
+A 侧已有 [PR #23](https://github.com/limei866/llm-provider-gateway/pull/23)（`LeafyHeart` Approve 后合入，`75b5fa3`）和基线 CI；B 侧工作通过 [PR #26](https://github.com/limei866/llm-provider-gateway/pull/26)（`feat/gw-b-providers`，commit `a862667`）提交，经 `limei866` 逐项核对依赖边界、协议/错误映射与契约测试并 Approve 后合入 `main`（`ed5848d`，CI [run 47837919141](https://github.com/limei866/llm-provider-gateway/actions/runs/47837919141) 通过）。此前 PR #25 的重复集成已通过 `4ac33a1` 显式回退，确保 `main` 上完整保留双向真实互审记录。
 
 | 成员 | 负责模块与实际记录 | 审查他人的改动 | AI 使用与本人核验 |
 | --- | --- | --- | --- |
-| A（同伴，姓名/学号待本人填写） | SPI、core、CLI、原有测试、构建/CI；PR #23、75b5fa3 | 对 B 的协议、错误、测试和接口边界审查待实际完成 | 由 A 本人填写；未使用写未使用 |
-| B（本次开发者，姓名/学号待本人填写） | Mock、completion、契约库、模拟上游、样例及 B 侧验收；提交记录见本分支 Git 历史 | 对 A 的行为/边界审查及处理记录待实际完成 | 本次采用 AI 辅助实现与测试；B 须阅读并复跑关键命令、解释一条完整流程，再填写本人核验结论 |
+| 周一帆 / 2024302111356（A 侧） | SPI v1、core（配置/插件加载/调度/硬超时/重试）、CLI、Checkstyle/dist/CI；[PR #23](https://github.com/limei866/llm-provider-gateway/pull/23)（`75b5fa3`）、回退重复集成 `4ac33a1` | 审查田本涛的 PR #24（指出 5 处具体问题）与 [PR #26](https://github.com/limei866/llm-provider-gateway/pull/26)（逐项核对依赖边界、HTTP 429/5xx 重试与畸形响应映射、契约测试，提出 `connectTimeout` 观察并 Approve 合入 `ed5848d`） | 建议「先冻结 SPI v1，扩展只依赖契约并行开发」→ 采用 → 验证：`git diff base-w0..v0.1.0 -- gateway-core/src/main gateway-spi/src/main gateway-cli/src/main` 为空、88 条测试全绿 → 结论：扩展未改核心 |
+| 田本涛 / 2024302111442（B 侧） | `MockProvider`、`CompletionProvider`、`ProviderContract` 契约库、`mock-upstream-server`、请求样例及 B 侧验证/故意错误脚本；[PR #26](https://github.com/limei866/llm-provider-gateway/pull/26)（`a862667`） | 审查周一帆的 [PR #23](https://github.com/limei866/llm-provider-gateway/pull/23)（核对 `GatewayConfig` 字段含义与中文注释可读性，确认无逻辑问题并 Approve 合并） | 采用 AI 辅助实现与测试；本人已复跑 `mvn clean verify`（88 条全绿）、独立扩展构建、故意错误实验与 `verify-b-side.mjs` 发行物验收 → 结论：协议映射、失败路径与宿主不变性均符合契约 |
 
 平台不可用时在本节补充实际作者、实际审查人、被审 SHA、具体意见、处理/回应、更新 SHA 和最终结论。AI 辅助代码与自动测试不能代替真实成员审查，也不能将未进行的人工核验写为已完成。
 
 ## 发布与最终提交
 
-当前为待 Review 的开发候选，发布状态 HOLD。B 侧完成的是代码、测试和本地验收；两人真实互审、成员个人核验、新版本远端 CI、最终 Commit/Tag 和正式交付仍需共同完成。
+当前发布状态：**RELEASE（v0.1.0）**。已完成双向真实互审（PR #23 / PR #26）、远端 GitHub Actions CI 全绿、最终发行物构建与新目录解压验收。
 
 发布顺序：提交并合并最终代码→CI 成功→确认工作区干净→打版本 Tag→从最终版本构建→运行实际制品并计算 SHA-256。最终 Commit、Tag 目标和制品摘要写入仓库外并列 release/RELEASE.md，不用旧 Commit 标识未提交代码。
 
