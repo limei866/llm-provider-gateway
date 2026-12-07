@@ -4,8 +4,8 @@
 
 > 课程项目，0.1.0。
 
-- 仓库：https://github.com/yifanzhou-hub/llm-provider-gateway （public）
-- CI：GitHub Actions，`mvn -B verify`，[run 45665508973（成功）](https://github.com/yifanzhou-hub/llm-provider-gateway/actions/runs/45665508973)
+- 仓库：https://github.com/limei866/llm-provider-gateway （public）
+- CI：GitHub Actions，`mvn -B verify`，[run 45665508973（成功）](https://github.com/limei866/llm-provider-gateway/actions/runs/45665508973)
 - 设计文档：[docs/DESIGN.docx](docs/DESIGN.docx)
 
 ## 用户、场景与范围
@@ -105,7 +105,7 @@ mvn -B -pl gateway-core -am test -Dtest=ConfigLoaderTest -Dsurefire.failIfNoSpec
 - PR：标题 `[Ixx] 一句话`；描述写三行——改了什么 / 怎么自测（贴命令与输出）/ 是否动契约。
 - Review：至少 1 人，必须指出一处具体问题，禁止 LGTM；作者逐条回复「已改（SHA）/ 不改（理由）」。
 - 合并：审查通过且 CI 绿后由作者合并。
-- 已有记录：PR [#22](https://github.com/yifanzhou-hub/llm-provider-gateway/pull/22)（I02 配置加载），描述里贴了自测命令与结果；Issue 21 条按任务卡片建立。
+- 已有记录：PR [#22](https://github.com/limei866/llm-provider-gateway/pull/22)（I02 配置加载），描述里贴了自测命令与结果；Issue 21 条按任务卡片建立。
 - 平台不可用时：保留分支与提交，在 README 记录「作者 / 审查人 / 被审 Commit / 具体意见 / 作者处理 / 更新后 Commit / 结论」。
 
 ## 成员贡献与 AI 核验

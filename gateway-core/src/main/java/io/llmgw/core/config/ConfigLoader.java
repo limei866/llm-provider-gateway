@@ -19,21 +19,20 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Reads {@code gateway.yml} and turns it into a validated {@link GatewayConfig}.
+ * 读取 {@code gateway.yml}，并转换为校验通过的 {@link GatewayConfig}。
  *
- * <p>The loader only checks what it can see in the file: types, ranges and the presence of an
- * enabled {@code defaultProvider}. Whether that provider actually exists is decided later, when
- * the registry has been assembled from the plugin directory.
+ * <p>加载器只检查文件本身能看到的内容：类型、取值范围，以及是否配置了一个已启用的
+ * {@code defaultProvider}。该 provider 是否真实存在，要等从插件目录组装出注册表后才能确定。
  */
 public final class ConfigLoader {
 
-    /** Directory scanned for provider jars when the config does not say otherwise. */
+    /** 配置未指定时，扫描 provider jar 的默认目录。 */
     public static final String DEFAULT_PLUGINS_DIR = "plugins";
 
-    /** Default per-call budget when the config does not say otherwise. */
+    /** 配置未指定时，每次调用的默认时间预算。 */
     public static final int DEFAULT_TIMEOUT_MS = 3000;
 
-    /** Schema version this build understands. */
+    /** 当前构建支持的配置 schema 版本。 */
     public static final int SUPPORTED_VERSION = 1;
 
     private static final Logger LOG = LoggerFactory.getLogger(ConfigLoader.class);
@@ -45,11 +44,11 @@ public final class ConfigLoader {
     }
 
     /**
-     * Loads and validates a config file.
+     * 加载并校验配置文件。
      *
-     * @param configFile path to {@code gateway.yml}; resolved against the working directory
-     * @return validated configuration
-     * @throws GatewayException with {@link ErrorCode#CONFIG_INVALID} on any problem
+     * @param configFile {@code gateway.yml} 的路径；相对路径基于工作目录解析
+     * @return 校验通过的配置
+     * @throws GatewayException 出现任何问题时抛出，错误码为 {@link ErrorCode#CONFIG_INVALID}
      */
     public static GatewayConfig load(Path configFile) throws GatewayException {
         Path absolute = resolveConfigPath(configFile);
@@ -228,7 +227,7 @@ public final class ConfigLoader {
         return dir.normalize();
     }
 
-    /** Base directory for relative paths; {@code -Dapp.home} when the launcher sets it. */
+    /** 相对路径的基准目录；启动器设置时取 {@code -Dapp.home}。 */
     private static Path appHome() {
         String home = System.getProperty("app.home");
         if (home == null || home.isBlank()) {

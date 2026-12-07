@@ -24,3 +24,6 @@ jobs:
 
       - name: Build and test
         run: mvn -B -ntp verify
+
+      - name: Smoke test the CLI jar
+        run: java -jar gateway-cli/target/gateway-cli-0.1.0-all.jar --help
