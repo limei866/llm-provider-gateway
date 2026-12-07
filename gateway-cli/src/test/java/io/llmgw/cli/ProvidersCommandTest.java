@@ -23,6 +23,8 @@ class ProvidersCommandTest {
     private static final String CONFIG = """
             defaultProvider: fake
             providers:
+              mock:
+                enabled: false
               fake:
                 enabled: true
               upstream-error:
@@ -80,6 +82,19 @@ class ProvidersCommandTest {
         assertThat(result.code).isZero();
         assertThat(result.out).contains("ID").contains("fake").contains("upstream-error");
         assertThat(result.out).doesNotContain("disabled");
+        assertThat(result.err).isEmpty();
+    }
+
+    @Test
+    void builtInMockIsCallableThroughTheExistingCli() throws Exception {
+        Files.writeString(config, "defaultProvider: mock\nproviders:\n  mock: {enabled: true}\n",
+                StandardCharsets.UTF_8);
+        Result result = run("chat", "--message", "hello", "--json", "--config=" + config);
+        assertThat(result.code).isZero();
+        JsonNode response = JSON.readTree(result.out);
+        assertThat(response.get("providerId").asText()).isEqualTo("mock");
+        assertThat(response.get("text").asText()).isEqualTo("[mock] 收到 1 条消息，最后一条：hello");
+        assertThat(response.get("finishReason").asText()).isEqualTo("stop");
         assertThat(result.err).isEmpty();
     }
 

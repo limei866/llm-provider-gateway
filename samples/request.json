@@ -1,0 +1,8 @@
+{
+  "messages": [
+    {"role": "SYSTEM", "content": "Be concise."},
+    {"role": "USER", "content": "Explain gateway"}
+  ],
+  "maxTokens": 1000,
+  "temperature": 0.5
+}
