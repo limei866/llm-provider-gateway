@@ -67,6 +67,10 @@ try {
         Get-ChildItem $samples | Copy-Item -Destination (Join-Path $DistDir "samples") -Recurse
     }
 
+    Copy-Item (Join-Path $root "README.md") $DistDir
+    Copy-Item (Join-Path $root "LICENSE") $DistDir
+    Copy-Item (Join-Path $root "THIRD-PARTY-NOTICES.md") $DistDir
+
     Write-Host "dist ready: $DistDir"
 } finally {
     Pop-Location
