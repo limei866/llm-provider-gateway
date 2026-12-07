@@ -1,0 +1,8 @@
+io.llmgw.cli.testsupport.TestProviders$Echo
+io.llmgw.cli.testsupport.TestProviders$Slow
+io.llmgw.cli.testsupport.TestProviders$UpstreamError
+io.llmgw.cli.testsupport.TestProviders$BadRequest
+io.llmgw.cli.testsupport.TestProviders$InvalidResponse
+io.llmgw.cli.testsupport.TestProviders$InternalFailure
+io.llmgw.cli.testsupport.TestProviders$Disabled
+io.llmgw.cli.testsupport.TestProviders$Chatty

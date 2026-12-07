@@ -21,6 +21,8 @@
     <slf4j.version>2.0.9</slf4j.version>
     <logback.version>1.4.5</logback.version>
     <picocli.version>4.6.2</picocli.version>
+    <checkstyle.version>10.12.4</checkstyle.version>
+    <checkstyle.config.dir>${maven.multiModuleProjectDirectory}/config/checkstyle</checkstyle.config.dir>
   </properties>
 
   <modules>
@@ -108,7 +110,54 @@
           <artifactId>maven-jar-plugin</artifactId>
           <version>3.3.0</version>
         </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-shade-plugin</artifactId>
+          <version>3.5.3</version>
+        </plugin>
       </plugins>
     </pluginManagement>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>3.3.1</version>
+        <dependencies>
+          <dependency>
+            <groupId>com.puppycrawl.tools</groupId>
+            <artifactId>checkstyle</artifactId>
+            <version>${checkstyle.version}</version>
+          </dependency>
+        </dependencies>
+        <configuration>
+          <configLocation>${checkstyle.config.dir}/checkstyle.xml</configLocation>
+          <consoleOutput>true</consoleOutput>
+          <failOnViolation>true</failOnViolation>
+          <includeTestSourceDirectory>false</includeTestSourceDirectory>
+        </configuration>
+        <executions>
+          <execution>
+            <id>checkstyle</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>checkstyle-no-console</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <configLocation>${checkstyle.config.dir}/checkstyle-no-console.xml</configLocation>
+              <includes>**/io/llmgw/core/**/*.java,**/io/llmgw/spi/**/*.java</includes>
+              <includeTestSourceDirectory>false</includeTestSourceDirectory>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
   </build>
 </project>

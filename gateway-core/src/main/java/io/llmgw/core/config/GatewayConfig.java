@@ -4,18 +4,18 @@ import java.nio.file.Path;
 import java.util.Map;
 
 /**
- * Immutable view of {@code config/gateway.yml}.
+ * {@code config/gateway.yml} 的不可变视图。
  *
- * <p>Every field is already validated and resolved: {@code pluginsDir} is absolute (resolved
- * against {@code app.home}), timeouts are positive, and {@code defaultProvider} points at an
- * enabled provider in {@link #providers}.
+ * <p>所有字段在创建时都已校验并解析完毕：{@code pluginsDir} 是绝对路径（基于
+ * {@code app.home} 解析），超时时间为正数，{@code defaultProvider} 指向
+ * {@link #providers} 中一个已启用的 provider。
  *
- * @param version          config schema version, currently 1
- * @param pluginsDir       absolute directory scanned for provider jars
- * @param defaultProvider  provider id used when the request does not name one
- * @param requestTimeoutMs default per-call budget in milliseconds
- * @param maxRetries       extra attempts for retriable failures; 0 disables retries
- * @param providers        per-provider settings keyed by provider id
+ * @param version          配置 schema 版本，当前为 1
+ * @param pluginsDir       扫描 provider jar 的绝对目录
+ * @param defaultProvider  请求未指定 provider 时使用的 provider id
+ * @param requestTimeoutMs 每次调用的默认时间预算，单位毫秒
+ * @param maxRetries       可重试失败时的额外尝试次数；0 表示不重试
+ * @param providers        以 provider id 为键的各 provider 配置
  */
 public record GatewayConfig(
         int version,
@@ -26,12 +26,12 @@ public record GatewayConfig(
         Map<String, ProviderSettings> providers) {
 
     /**
-     * Settings for one provider. {@code options} keeps arbitrary keys as strings so that
-     * providers can read them through {@code ProviderContext.settings()}.
+     * 单个 provider 的配置。{@code options} 把任意键值统一保存为字符串，
+     * 以便 provider 通过 {@code ProviderContext.settings()} 读取。
      */
     public record ProviderSettings(boolean enabled, Map<String, String> options) {
 
-        /** Settings used when a provider is discovered but not mentioned in the config file. */
+        /** provider 已被发现、但配置文件中未提及时使用的默认配置。 */
         public static final ProviderSettings DEFAULT = new ProviderSettings(true, Map.of());
     }
 }

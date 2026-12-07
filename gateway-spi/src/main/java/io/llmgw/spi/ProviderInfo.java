@@ -4,13 +4,13 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Provider self-description, used by the registry and the {@code providers} command.
+ * provider 的自我描述信息，供注册表和 {@code providers} 命令使用。
  *
- * @param id           unique, lower-case kebab-case, e.g. {@code mock}, {@code completion}
- * @param spiVersion   SPI major version this provider was built against
- * @param capabilities free-form capability tags, e.g. {@code text.chat}, {@code deterministic}
- * @param config       redacted configuration snapshot (keys matching key|token|secret|password
- *                     are replaced with ***)
+ * @param id           唯一标识，小写 kebab-case，例如 {@code mock}、{@code completion}
+ * @param spiVersion   该 provider 编译所依据的 SPI 主版本号
+ * @param capabilities 自由格式的能力标签，例如 {@code text.chat}、{@code deterministic}
+ * @param config       脱敏后的配置快照（键名匹配 key|token|secret|password 的项
+ *                     会被替换成 ***）
  */
 public record ProviderInfo(
         String id,

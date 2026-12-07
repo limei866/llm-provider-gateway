@@ -1,6 +1,6 @@
 package io.llmgw.spi;
 
-/** The only error categories the gateway exposes. Each maps to one CLI exit code. */
+/** 网关对外暴露的全部错误分类。每个分类对应一个 CLI 退出码。 */
 public enum ErrorCode {
     INVALID_REQUEST,
     PROVIDER_NOT_FOUND,
