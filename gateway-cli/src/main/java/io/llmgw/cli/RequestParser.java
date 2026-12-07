@@ -19,7 +19,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/** Turns {@code --message} and {@code --request} input into a {@link ChatRequest}. */
+/** 把 {@code --message} 与 {@code --request} 输入解析为 {@link ChatRequest}。 */
 final class RequestParser {
 
     private static final ObjectMapper JSON = new ObjectMapper();

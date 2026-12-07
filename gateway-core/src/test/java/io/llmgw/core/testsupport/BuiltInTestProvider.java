@@ -10,7 +10,7 @@ import io.llmgw.spi.Usage;
 import java.util.Map;
 import java.util.Set;
 
-/** Provider used to exercise the built-in (class path) discovery branch. */
+/** 用于测试内置（classpath）发现分支的 Provider。 */
 public final class BuiltInTestProvider implements LlmProvider {
 
     @Override

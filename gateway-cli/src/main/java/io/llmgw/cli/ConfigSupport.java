@@ -6,13 +6,13 @@ import io.llmgw.spi.GatewayException;
 
 import java.nio.file.Path;
 
-/** Resolves the config file and loads it, so both subcommands behave the same way. */
+/** 解析配置文件并加载，使两个子命令的行为保持一致。 */
 final class ConfigSupport {
 
     private ConfigSupport() {
     }
 
-    /** Default config location: {@code config/gateway.yml} below {@code app.home}. */
+    /** 默认配置位置：{@code app.home} 下的 {@code config/gateway.yml}。 */
     static Path defaultConfigPath() {
         String home = System.getProperty("app.home");
         Path base = home == null || home.isBlank() ? Path.of("") : Path.of(home);

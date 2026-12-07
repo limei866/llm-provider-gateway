@@ -1,10 +1,10 @@
 package io.llmgw.spi;
 
 /**
- * Unified response every provider returns.
+ * 所有 provider 统一返回的响应对象。
  *
- * <p>Success is defined as "no exception thrown", so {@code text} may be empty (for example
- * when generation was cut off by maxTokens). {@code finishReason} is always present.
+ * <p>“未抛出异常”即视为成功，因此 {@code text} 可能为空（例如生成被 maxTokens 截断时）。
+ * {@code finishReason} 始终有值。
  */
 public record ChatResponse(
         String text,

@@ -15,8 +15,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Providers discovered through {@code META-INF/services} while the CLI tests run. They stand in
- * for the built-in mock and let the tests cover every exit code without starting a server.
+ * CLI 测试运行时通过 {@code META-INF/services} 发现的各个 Provider。它们代替内置的
+ * mock Provider，让测试无需启动服务器就能覆盖所有退出码。
  */
 public final class TestProviders {
 
@@ -32,7 +32,7 @@ public final class TestProviders {
         return messages.isEmpty() ? "" : messages.get(messages.size() - 1).content();
     }
 
-    /** Echoes the last message; used for the success path. */
+    /** 回显最后一条消息，用于成功路径。 */
     public static final class Echo implements LlmProvider {
 
         @Override
@@ -47,7 +47,7 @@ public final class TestProviders {
         }
     }
 
-    /** Sleeps longer than the test budget so the core timeout fires. */
+    /** 睡眠时间超过测试设定的预算，以便触发核心层的 timeout。 */
     public static final class Slow implements LlmProvider {
 
         @Override
@@ -67,7 +67,7 @@ public final class TestProviders {
         }
     }
 
-    /** Fails with a retriable upstream error. */
+    /** 抛出可重试的上游错误。 */
     public static final class UpstreamError implements LlmProvider {
 
         @Override
@@ -81,7 +81,7 @@ public final class TestProviders {
         }
     }
 
-    /** Fails with a non-retriable upstream error. */
+    /** 抛出不可重试的上游错误。 */
     public static final class BadRequest implements LlmProvider {
 
         @Override
@@ -95,7 +95,7 @@ public final class TestProviders {
         }
     }
 
-    /** Returns nothing, which the core must turn into INVALID_RESPONSE. */
+    /** 不返回任何内容，核心层必须把它转成 INVALID_RESPONSE。 */
     public static final class InvalidResponse implements LlmProvider {
 
         @Override
@@ -109,7 +109,7 @@ public final class TestProviders {
         }
     }
 
-    /** Throws an unchecked exception, which the core must turn into INTERNAL. */
+    /** 抛出非受检异常，核心层必须把它转成 INTERNAL。 */
     public static final class InternalFailure implements LlmProvider {
 
         @Override
@@ -123,7 +123,7 @@ public final class TestProviders {
         }
     }
 
-    /** Looks like any other provider but is disabled in the test config. */
+    /** 看起来和其他 Provider 一样，但在测试配置里被禁用。 */
     public static final class Disabled implements LlmProvider {
 
         @Override
@@ -137,7 +137,7 @@ public final class TestProviders {
         }
     }
 
-    /** Writes one debug line through the provider context. */
+    /** 通过 Provider 上下文写一行 debug 日志。 */
     public static final class Chatty implements LlmProvider {
 
         @Override

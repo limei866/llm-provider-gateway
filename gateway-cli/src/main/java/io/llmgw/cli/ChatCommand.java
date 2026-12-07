@@ -13,7 +13,7 @@ import java.io.PrintWriter;
 import java.nio.file.Path;
 import java.util.concurrent.Callable;
 
-/** Sends one request through the gateway and renders the unified response. */
+/** 通过网关发送一次请求，并渲染统一格式的响应。 */
 @Command(name = "chat", mixinStandardHelpOptions = true,
         description = "Send one request to a provider.")
 final class ChatCommand implements Callable<Integer> {

@@ -2,7 +2,7 @@ package io.llmgw.cli;
 
 import io.llmgw.spi.ErrorCode;
 
-/** Exit codes shared by every subcommand; values are part of the CLI contract. */
+/** 各子命令共用的退出码；其取值属于 CLI 对外约定的一部分。 */
 public final class ExitCodes {
 
     public static final int OK = 0;
@@ -16,7 +16,7 @@ public final class ExitCodes {
     private ExitCodes() {
     }
 
-    /** Maps a {@link GatewayException} code to the documented process exit code. */
+    /** 把 {@link GatewayException} 的错误码映射为文档约定的进程退出码。 */
     public static int forError(ErrorCode code) {
         return switch (code) {
             case INVALID_REQUEST -> INVALID_REQUEST;

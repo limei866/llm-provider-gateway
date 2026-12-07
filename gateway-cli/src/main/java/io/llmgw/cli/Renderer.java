@@ -15,8 +15,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Renders command results. Everything produced here goes to the writer the command was given:
- * results on stdout, problems on stderr, and with {@code --json} exactly one line on stdout.
+ * 渲染命令结果。这里产生的所有输出都写入命令传入的 writer：
+ * 结果走 stdout，问题走 stderr；带 {@code --json} 时 stdout 上只输出一行。
  */
 final class Renderer {
 

@@ -20,16 +20,16 @@ import java.util.ServiceLoader;
 import java.util.stream.Stream;
 
 /**
- * Finds {@link LlmProvider} implementations in two places: the application class path
- * (built-in providers, shipped with the gateway) and {@code plugins/*.jar} (extensions).
+ * 在两个位置查找 {@link LlmProvider} 实现：应用 classpath（内置 Provider，随网关一起发布）
+ * 和 {@code plugins/*.jar}（扩展插件）。
  *
- * <p>Discovery never aborts startup. A broken jar, a missing service file or a provider that
- * throws while describing itself is logged and skipped, and the remaining providers stay
- * usable. Jar files are visited in file-name order so that the outcome is reproducible.
+ * <p>发现过程绝不会中断启动。损坏的 jar、缺失的 service 文件、或在描述自身时抛异常的
+ * Provider 都只记录日志并跳过，其余 Provider 仍可正常使用。jar 文件按文件名顺序遍历，
+ * 以保证结果可复现。
  */
 public final class PluginLoader implements AutoCloseable {
 
-    /** Provider SPI major version understood by this build. */
+    /** 本构建能识别的 Provider SPI 主版本。 */
     public static final String SUPPORTED_SPI_MAJOR = "1";
 
     private static final String BUILT_IN_SOURCE = "builtin";
@@ -39,11 +39,11 @@ public final class PluginLoader implements AutoCloseable {
     private final List<URLClassLoader> openLoaders = new ArrayList<>();
 
     /**
-     * Discovers every usable provider.
+     * 发现所有可用的 Provider。
      *
-     * @param pluginsDir directory scanned for extension jars; may be missing
-     * @return providers in registration order: built-ins first, then jars by file name
-     * @throws GatewayException kept for the published contract; loading problems are warnings
+     * @param pluginsDir 扫描扩展 jar 的目录；可以不存在
+     * @return 按注册顺序返回的 Provider：先内置，再按文件名排列的 jar
+     * @throws GatewayException 仅作为对外契约保留；加载问题只记为警告
      */
     public List<DiscoveredProvider> load(Path pluginsDir) throws GatewayException {
         List<DiscoveredProvider> discovered = new ArrayList<>();
@@ -109,8 +109,8 @@ public final class PluginLoader implements AutoCloseable {
             while (iterator.hasNext()) {
                 LlmProvider provider = iterator.next();
                 if (provider.getClass().getClassLoader() != loader) {
-                    // ServiceLoader also reports the parent class path; those providers were
-                    // already collected by the built-in pass.
+                    // ServiceLoader 也会报告父 classpath 上的 Provider，
+                    // 这些已在内置扫描阶段收集过了。
                     continue;
                 }
                 addIfSupported(provider, source, result);
@@ -126,7 +126,7 @@ public final class PluginLoader implements AutoCloseable {
             closeQuietly(loader);
             return result;
         }
-        // Keep the loader open until close(): a provider may still load classes during a call.
+        // 保持 loader 打开直到 close()：Provider 在调用过程中仍可能加载类。
         openLoaders.add(loader);
         return result;
     }
@@ -168,7 +168,7 @@ public final class PluginLoader implements AutoCloseable {
         return loader == null ? PluginLoader.class.getClassLoader() : loader;
     }
 
-    /** Releases the jar file handles kept open for extension class loading. */
+    /** 释放为扩展类加载而保持打开的 jar 文件句柄。 */
     @Override
     public void close() {
         for (URLClassLoader loader : openLoaders) {
@@ -185,7 +185,7 @@ public final class PluginLoader implements AutoCloseable {
         }
     }
 
-    /** A provider found during discovery together with where it came from. */
+    /** 发现阶段找到的一个 Provider，以及它的来源。 */
     public record DiscoveredProvider(LlmProvider provider, String source) {
     }
 }

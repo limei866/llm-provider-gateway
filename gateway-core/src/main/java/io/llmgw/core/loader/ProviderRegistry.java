@@ -16,12 +16,11 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * Holds every discovered provider together with the settings that apply to it.
+ * 保存所有已发现的 Provider，以及分别适用于它们的配置。
  *
- * <p>Registration keeps the first provider for a given id and only warns about later ones, so
- * the result does not depend on class-loading order. Disabled providers stay in the registry:
- * the {@code providers} command hides them, while a call that names one gets
- * {@code PROVIDER_DISABLED}.
+ * <p>注册时同一个 id 只保留第一个 Provider，后续的仅记录警告，因此结果不依赖类加载顺序。
+ * 被禁用的 Provider 仍留在注册表中：{@code providers} 命令不会显示它们，而点名调用它们
+ * 会得到 {@code PROVIDER_DISABLED}。
  */
 public final class ProviderRegistry {
 
@@ -34,10 +33,10 @@ public final class ProviderRegistry {
     private final Map<String, Entry> entries = new LinkedHashMap<>();
 
     /**
-     * Registers a provider.
+     * 注册一个 Provider。
      *
-     * @param provider the provider instance
-     * @param settings configuration for this id; {@code null} means {@link
+     * @param provider Provider 实例
+     * @param settings 该 id 的配置；{@code null} 表示使用 {@link
      *                 GatewayConfig.ProviderSettings#DEFAULT}
      */
     public void register(LlmProvider provider, GatewayConfig.ProviderSettings settings) {
@@ -69,9 +68,9 @@ public final class ProviderRegistry {
     }
 
     /**
-     * Looks a provider up by id.
+     * 按 id 查找 Provider。
      *
-     * @return the provider even when it is disabled; the caller decides what to do with it
+     * @return 即使该 Provider 已被禁用也会返回；怎么处理由调用方决定
      */
     public Optional<RegisteredProvider> find(String id) {
         if (id == null) {
@@ -81,7 +80,7 @@ public final class ProviderRegistry {
         return entry == null ? Optional.empty() : Optional.of(entry.registered());
     }
 
-    /** Providers that may be called, in registration order. */
+    /** 允许调用的 Provider，按注册顺序排列。 */
     public List<ProviderInfo> listEnabled() {
         List<ProviderInfo> result = new ArrayList<>();
         for (Entry entry : entries.values()) {
@@ -108,7 +107,7 @@ public final class ProviderRegistry {
     private record Entry(RegisteredProvider registered, ProviderInfo info) {
     }
 
-    /** A registered provider with the settings the core applies to it. */
+    /** 已注册的 Provider 及核心层施加给它的配置。 */
     public record RegisteredProvider(LlmProvider provider, boolean enabled, Map<String, String> options) {
     }
 }

@@ -13,7 +13,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.Callable;
 
-/** Lists the providers the gateway can call. */
+/** 列出网关能够调用的 Provider。 */
 @Command(name = "providers", mixinStandardHelpOptions = true,
         description = "List discovered providers.")
 final class ProvidersCommand implements Callable<Integer> {

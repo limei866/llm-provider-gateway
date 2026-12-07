@@ -35,20 +35,18 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Entry point the CLI uses: validates a request, picks a provider, enforces the time budget and
- * normalises the response.
+ * CLI 使用的入口：校验请求、选择 Provider、执行时间预算并统一响应格式。
  *
- * <p>The timeout has two layers. A provider is expected to honour
- * {@link ProviderContext#remainingTimeout()} on its own, and the service additionally runs the
- * call on a daemon thread and gives up with {@code TIMEOUT} when the budget is gone. The second
- * layer is what keeps a misbehaving provider from hanging the process.
+ * <p>超时分为两层。Provider 本身应遵守 {@link ProviderContext#remainingTimeout()}，
+ * 服务额外还会把调用放到守护线程上执行，预算耗尽时以 {@code TIMEOUT} 放弃。正是第二层
+ * 保证了行为异常的 Provider 不会把进程挂死。
  */
 public final class GatewayService implements AutoCloseable {
 
-    /** Upper bound for a single message body, in UTF-8 bytes. */
+    /** 单条消息正文的上限，单位为 UTF-8 字节。 */
     public static final int MAX_CONTENT_BYTES = 100 * 1024;
 
-    /** Upper bound for the number of messages in one request. */
+    /** 单次请求中消息条数的上限。 */
     public static final int MAX_MESSAGES = 64;
 
     private static final Logger LOG = LoggerFactory.getLogger(GatewayService.class);
@@ -59,11 +57,10 @@ public final class GatewayService implements AutoCloseable {
     private final ExecutorService executor;
 
     /**
-     * Creates a service around an already assembled registry.
+     * 基于已组装好的注册表创建服务。
      *
-     * @throws GatewayException {@code CONFIG_INVALID} when {@code defaultProvider} was not
-     *                          discovered, which is a configuration problem rather than a bad
-     *                          request
+     * @throws GatewayException {@code CONFIG_INVALID}——{@code defaultProvider} 未被发现；
+     *                          这属于配置问题，而不是请求本身有问题
      */
     public GatewayService(GatewayConfig config, ProviderRegistry registry) throws GatewayException {
         this(config, registry, null);
@@ -88,9 +85,9 @@ public final class GatewayService implements AutoCloseable {
     }
 
     /**
-     * Loads the plugins directory, applies configuration and returns a ready-to-use service.
+     * 加载插件目录、应用配置，返回一个可直接使用的服务。
      *
-     * @throws GatewayException {@code CONFIG_INVALID} when the default provider is missing
+     * @throws GatewayException {@code CONFIG_INVALID}——默认 Provider 缺失
      */
     public static GatewayService open(GatewayConfig config) throws GatewayException {
         PluginLoader pluginLoader = new PluginLoader();
@@ -113,11 +110,11 @@ public final class GatewayService implements AutoCloseable {
     }
 
     /**
-     * Sends one request.
+     * 发送一次请求。
      *
-     * @param request        unified request; validated before anything is called
-     * @param providerIdOrNull provider id, or {@code null} to use {@code defaultProvider}
-     * @return unified response with {@code requestId}, {@code latencyMs} and the registered id
+     * @param request         统一请求；在调用任何东西之前先做校验
+     * @param providerIdOrNull Provider id；为 {@code null} 时使用 {@code defaultProvider}
+     * @return 统一响应，带有 {@code requestId}、{@code latencyMs} 和实际注册的 id
      */
     public ChatResponse chat(ChatRequest request, String providerIdOrNull) throws GatewayException {
         validate(request);
@@ -136,8 +133,8 @@ public final class GatewayService implements AutoCloseable {
         long budgetMs = resolveBudget(request, registered);
         long startNanos = System.nanoTime();
         long deadline = startNanos + TimeUnit.MILLISECONDS.toNanos(budgetMs);
-        // 0.1.0 retries at most once: maxRetries > 0 switches the second attempt on, the count
-        // beyond that is ignored on purpose (each retry shares the original time budget).
+        // 0.1.0 最多重试一次：maxRetries > 0 即开启第二次尝试，
+        // 超出 1 的数值故意忽略（每次重试共用原始时间预算）。
         int attempts = config.maxRetries() > 0 ? 2 : 1;
 
         try (MDC.MDCCloseable ignored = MDC.putCloseable("requestId", requestId)) {
@@ -165,7 +162,7 @@ public final class GatewayService implements AutoCloseable {
         }
     }
 
-    /** Providers hidden when disabled, in registration order. */
+    /** 被禁用时会隐藏的 Provider，按注册顺序排列。 */
     public List<ProviderInfo> providers() {
         return registry.listEnabled();
     }
@@ -224,8 +221,8 @@ public final class GatewayService implements AutoCloseable {
         if (attempt >= attempts) {
             return false;
         }
-        // Only upstream failures get a second chance. TIMEOUT is not retried: the budget is
-        // already gone, so another attempt would fail immediately.
+        // 只有上游故障才给第二次机会。TIMEOUT 不重试：
+        // 预算已经耗尽，再试一次也会立刻失败。
         return error.code() == ErrorCode.UPSTREAM_ERROR && error.retriable();
     }
 
@@ -315,7 +312,7 @@ public final class GatewayService implements AutoCloseable {
         }
     }
 
-    /** Per-call context handed to the provider. */
+    /** 每次调用时交给 Provider 的上下文。 */
     private record CallContext(String providerId, String requestId, Map<String, String> settings,
                                long remainingMs) implements ProviderContext {
 

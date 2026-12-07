@@ -1,8 +1,8 @@
 package io.llmgw.spi;
 
 /**
- * The only exception type a provider may throw. Anything else is caught by the core and
- * normalised to {@link ErrorCode#INTERNAL}.
+ * provider 唯一允许抛出的异常类型。其他异常都会被 core 捕获，并统一归类为
+ * {@link ErrorCode#INTERNAL}。
  */
 public class GatewayException extends Exception {
 

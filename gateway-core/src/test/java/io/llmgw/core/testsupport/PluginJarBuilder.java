@@ -11,8 +11,8 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarOutputStream;
 
 /**
- * Builds throw-away plugin jars for discovery tests: one that compiles a real provider, one
- * that is random bytes, and one whose service file points at a missing class.
+ * 为发现流程测试构造一次性插件 jar：一个编译真实 Provider，一个是随机字节，
+ * 还有一个的 service 文件指向不存在的类。
  */
 public final class PluginJarBuilder {
 
@@ -23,7 +23,7 @@ public final class PluginJarBuilder {
     private PluginJarBuilder() {
     }
 
-    /** Compiles a provider into {@code workDir/jarName}. */
+    /** 把一个 Provider 编译进 {@code workDir/jarName}。 */
     public static Path providerJar(Path workDir, String jarName, String providerId, String spiVersion)
             throws IOException {
         String source = """
@@ -86,14 +86,14 @@ public final class PluginJarBuilder {
         return jar;
     }
 
-    /** A file with a .jar extension that is not a jar at all. */
+    /** 扩展名为 .jar、但根本不是 jar 的文件。 */
     public static Path corruptJar(Path workDir, String jarName) throws IOException {
         Path jar = workDir.resolve(jarName);
         Files.write(jar, new byte[]{0x50, 0x4b, 0x03, 0x04, 0x00, 0x11, 0x22});
         return jar;
     }
 
-    /** A jar whose service file names a class that does not exist. */
+    /** service 文件里写着一个不存在的类的 jar。 */
     public static Path jarWithMissingProvider(Path workDir, String jarName) throws IOException {
         Path jar = workDir.resolve(jarName);
         try (OutputStream file = Files.newOutputStream(jar);

@@ -6,7 +6,7 @@ import picocli.CommandLine.Spec;
 
 import java.util.concurrent.Callable;
 
-/** Root command; without a subcommand it prints usage and exits with code 2. */
+/** 根命令；不带子命令时打印用法并返回退出码 2。 */
 @Command(name = "gw",
         version = "0.1.0",
         mixinStandardHelpOptions = true,

@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-    Builds the runnable dist/ directory: launcher, shaded CLI jar, config and plugin slot.
+    构建可直接运行的 dist/ 目录：启动脚本、shaded CLI jar、配置和插件槽位。
 .DESCRIPTION
-    Runs a Maven package build, then copies bin/, the shaded CLI jar, config/gateway.yml and the
-    completion extension (when it has been built) into dist/. The launcher sets -Dapp.home to the
-    dist root so a relative pluginsDir resolves next to the distribution, not the current directory.
+    先执行 Maven package 构建，再把 bin/、shaded CLI jar、config/gateway.yml 以及补全扩展
+    （已构建时）复制到 dist/。启动脚本会把 -Dapp.home 设为 dist 根目录，这样相对的
+    pluginsDir 就解析到发行包旁边，而不是当前目录。
 #>
 [CmdletBinding()]
 param(

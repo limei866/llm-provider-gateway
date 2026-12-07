@@ -7,7 +7,7 @@ import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 
-/** Process entry point. */
+/** 进程入口。 */
 public final class Main {
 
     private Main() {
@@ -18,10 +18,10 @@ public final class Main {
     }
 
     /**
-     * Runs the CLI against explicit streams. Keeping the streams as parameters means tests do
-     * not depend on the console encoding, and {@code --json} output is always UTF-8.
+     * 用显式传入的输出流运行 CLI。把流作为参数传入，测试就不依赖控制台编码，
+     * {@code --json} 的输出也始终是 UTF-8。
      *
-     * @return the process exit code
+     * @return 进程退出码
      */
     public static int run(String[] args, PrintStream out, PrintStream err) {
         CommandLine commandLine = new CommandLine(new RootCommand());

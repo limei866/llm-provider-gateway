@@ -10,7 +10,7 @@ import io.llmgw.spi.Usage;
 import java.util.Map;
 import java.util.Set;
 
-/** Declares SPI version 2 and must therefore be skipped by a version 1 core. */
+/** 声明 SPI 版本 2，因此必须被 1.x 版本的核心跳过。 */
 public final class WrongVersionTestProvider implements LlmProvider {
 
     @Override
