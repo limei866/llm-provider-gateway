@@ -5,7 +5,7 @@
 > 课程项目，0.1.0。
 
 - 仓库：https://github.com/limei866/llm-provider-gateway （public）
-- CI：GitHub Actions，`mvn -B verify`，[最近一次 main 成功记录](https://github.com/limei866/llm-provider-gateway/actions/runs/47832337985)
+- CI：GitHub Actions，`mvn -B verify`，[run 45665508973（成功）](https://github.com/limei866/llm-provider-gateway/actions/runs/45665508973)
 - 设计文档：[docs/DESIGN.docx](docs/DESIGN.docx)
 
 ## 用户、场景与范围
@@ -37,13 +37,8 @@ messages + 可选参数  →  校验 → 选路 → 超时  →  mock（内置�
 ```powershell
 # 在工程根执行
 mvn -B -DskipTests package     # 编译 8 个模块
-mvn -B verify                  # 单元 + 契约 + Checkstyle
+mvn -B verify                  # 单元 + 集成 + Checkstyle
 mvn -B -pl gateway-core test -Dtest=ConfigLoaderTest   # 只跑配置加载
-
-# 构建可运行发行包，并用固定样例演示
-powershell -ExecutionPolicy Bypass -File scripts\build-dist.ps1
-dist\bin\gateway.cmd providers
-dist\bin\gateway.cmd chat --request samples\request.json --json
 ```
 
 
@@ -61,29 +56,14 @@ dist\bin\gateway.cmd chat --request samples\request.json --json
 
 **硬约束**：`gateway-provider-*` 的 pom 不出现 `gateway-core`；`gateway-spi` 不依赖任何实现模块。CI 与 Review 都查这条。
 
-**扩展如何接入**（发行包内操作）：
+**扩展如何接入**：
 
-```powershell
-# 1) 独立构建扩展
-mvn -B -pl gateway-provider-completion -am -DskipTests package
-# 2) 放入发行包的插件目录
-Copy-Item gateway-provider-completion\target\gateway-provider-completion-0.1.0.jar dist\plugins\
-# 3) 启动本地模拟上游（固定端口 8099，配置里的 endpoint 指向它）
-dist\bin\upstream.cmd --port 8099
-# 4) 重启网关（发一次新命令即可），接入前后对比
-dist\bin\gateway.cmd providers
-#   接入前 1 行（mock）；放入 JAR 后 2 行（mock + completion）
-dist\bin\gateway.cmd chat --request samples\request.json --provider completion --json
-```
+1. 独立构建：`mvn -B -pl gateway-provider-completion -am -DskipTests package`
+2. 放入插件目录：`Copy-Item gateway-provider-completion\target\gateway-provider-completion-0.1.0.jar plugins\`
+3. 启动本地模拟上游：`java -jar lib\mock-upstream-server-0.1.0-all.jar --port 8099`
+4. 重启网关 → `providers` 从 1 行变 2 行 → `chat --provider completion` 可用
 
 **是否需要重新打包**：不需要。放入 JAR 后重启即生效，允许重启，不要求热加载。
-
-**固定样例**（`samples/`，只断言稳定字段，`latencyMs`/`requestId` 只校验格式）：
-
-| 样例 | 命令 | 期望稳定字段 |
-| --- | --- | --- |
-| 接入前 | `chat --request samples\request.json --json` | `expected-mock.json` |
-| 接入后 | `chat --request samples\request.json --provider completion --json` | `expected-completion.json` |
 
 **核心源码未改的核验方法**：
 
@@ -102,10 +82,8 @@ mvn -B verify
 | --- | --- | --- |
 | 单元 | `gateway-core` / provider / cli | 配置校验、选路、映射、退出码 |
 | 契约 | `gateway-provider-contract-test` | 任何 Provider 都必须满足的语义（info、统一响应、失败、超时预算） |
-| 集成 | completion（测试内真起 HttpServer） | 跨模块调用与失败路径（非 2xx、畸形 JSON、超时） |
-| 端到端 | cli 测试（进程内 `Main.run`） | 演示命令的文本、JSON 与退出码 |
-
-当前共 **84 条测试**：core 44、provider-mock 8、provider-completion 10、cli 22。
+| 集成 | completion / cli（Failsafe） | 真起 HttpServer 的跨模块调用与失败路径 |
+| 端到端 | cli 子进程 | 演示命令的文本、JSON 与退出码 |
 
 **断言纪律**：不写 `assertNotNull` 或「返回非空」；断言字段值、错误码、退出码、条数；随机/时间字段只断言格式。
 
@@ -127,11 +105,7 @@ mvn -B -pl gateway-core -am test -Dtest=ConfigLoaderTest -Dsurefire.failIfNoSpec
 - PR：标题 `[Ixx] 一句话`；描述写三行——改了什么 / 怎么自测（贴命令与输出）/ 是否动契约。
 - Review：至少 1 人，必须指出一处具体问题，禁止 LGTM；作者逐条回复「已改（SHA）/ 不改（理由）」。
 - 合并：审查通过且 CI 绿后由作者合并。
-- 已有记录：
-  - PR [#22](https://github.com/limei866/llm-provider-gateway/pull/22)（I02 配置加载）；
-  - PR [#23](https://github.com/limei866/llm-provider-gateway/pull/23)（I03–I06 核心与 CLI）：田本涛在 `GatewayConfig` 上提出注释可读性意见并 Approve，作者回复无待改项后合并；
-  - PR [#24](https://github.com/limei866/llm-provider-gateway/pull/24)：周一帆评审田本涛的 Provider 实现，指出 5 处问题（契约用例不全、prompt 拼接、usage/choices 校验、mock 截断、根 pom `-Werror`）；该分支基于旧 main 无法直接合并，关闭后由 PR [#25](https://github.com/limei866/llm-provider-gateway/pull/25) 集成修正版；
-  - PR [#25](https://github.com/limei866/llm-provider-gateway/pull/25)（I07–I11 扩展与契约测试）：修正后 `mvn verify` 84 条测试全绿、CI 通过，合并入 main。
+- 已有记录：PR [#22](https://github.com/limei866/llm-provider-gateway/pull/22)（I02 配置加载），描述里贴了自测命令与结果；Issue 21 条按任务卡片建立。
 - 平台不可用时：保留分支与提交，在 README 记录「作者 / 审查人 / 被审 Commit / 具体意见 / 作者处理 / 更新后 Commit / 结论」。
 
 ## 成员贡献与 AI 核验
@@ -140,8 +114,8 @@ mvn -B -pl gateway-core -am test -Dtest=ConfigLoaderTest -Dsurefire.failIfNoSpec
 
 | 姓名/学号 | 本人实质改动及 Commit/PR | 审查他人的改动及结果 | 关键决策与 AI 核验 |
 | --- | --- | --- | --- |
-| 周一帆 / 2024302111356 | 核心与契约侧：SPI v1（9 类）、配置加载、`PluginLoader`/`ProviderRegistry`、`GatewayService`（校验/选路/硬超时/重试）、CLI 与退出码、Checkstyle/dist/CI；PR #23（I03–I06，已合并） | 审查田本涛的 Provider 实现（PR #24）：指出契约用例缺失败/超时、completion prompt 拼接不符约定、usage/choices 校验缺失、mock 截断按字符而非 ×4、根 pom `-Werror` 共 5 点；修正后复核并以 PR #25 集成 | 建议「先冻结 SPI v1，扩展只依赖契约并行开发」→ 采用 → 验证：`git diff base-w0..HEAD -- gateway-core/src/main gateway-spi/src/main` 为空、契约测试全绿 → 结论：扩展未改核心 |
-| 田本涛 / 2024302111442 | 扩展与测试侧：`MockProvider`（确定性回复/故障注入/截断）、`CompletionProvider`（messages→prompt、HTTP 映射）、`ProviderContract` 契约基类、`mock-upstream-server`；提交 f8faee4，经 PR #25 集成修正 | 审查周一帆的 PR #23：在 `GatewayConfig` 注释与配置字段说明处提出具体意见并 Approve，作者确认无需修改后合并 | 建议「用契约测试基类反向校验 Provider 语义」→ 采用 → 验证：Mock 与 completion 继承同一 `ProviderContract`，84 条测试全绿 → 结论：两种 Provider 语义一致 |
+| 待填 |  |  | 建议 → 是否采用 → 如何验证 → 结论 |
+| 待填 |  |  |  |
 
 ## 许可与已知限制
 
