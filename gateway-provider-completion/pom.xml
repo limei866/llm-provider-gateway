@@ -12,4 +12,21 @@
 
   <artifactId>gateway-provider-completion</artifactId>
   <packaging>jar</packaging>
+  <dependencies>
+    <dependency>
+      <groupId>io.llmgw</groupId><artifactId>gateway-spi</artifactId><scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.llmgw</groupId><artifactId>gateway-provider-contract-test</artifactId>
+      <version>${project.version}</version><scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.llmgw</groupId><artifactId>mock-upstream-server</artifactId>
+      <version>${project.version}</version><scope>test</scope>
+    </dependency>
+  </dependencies>
 </project>
