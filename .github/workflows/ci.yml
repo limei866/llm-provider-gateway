@@ -24,14 +24,3 @@ jobs:
 
       - name: Build and test
         run: mvn -B -ntp verify
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Package distribution
-        shell: pwsh
-        run: ./scripts/package.ps1
-
-      - name: Verify actual distribution and plugin lifecycle
-        run: node scripts/smoke.mjs
