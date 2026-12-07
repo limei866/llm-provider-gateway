@@ -1,0 +1,9 @@
+{
+  "text": "[completion] local protocol response",
+  "finishReason": "stop",
+  "usage": {
+    "promptTokens": 7,
+    "completionTokens": 5
+  },
+  "providerId": "completion"
+}

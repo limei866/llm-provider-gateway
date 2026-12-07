@@ -23,6 +23,8 @@ class ProvidersCommandTest {
     private static final String CONFIG = """
             defaultProvider: fake
             providers:
+              mock:
+                enabled: false
               fake:
                 enabled: true
               upstream-error:

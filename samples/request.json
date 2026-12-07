@@ -1,0 +1,7 @@
+{
+  "messages": [
+    {"role": "system", "content": "你是一个简洁的助手"},
+    {"role": "user", "content": "用一句话解释网关"}
+  ],
+  "maxTokens": 128
+}

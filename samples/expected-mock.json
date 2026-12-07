@@ -1,0 +1,9 @@
+{
+  "text": "[mock] 收到 2 条消息，最后一条：用一句话解释网关",
+  "finishReason": "stop",
+  "usage": {
+    "promptTokens": 0,
+    "completionTokens": 0
+  },
+  "providerId": "mock"
+}

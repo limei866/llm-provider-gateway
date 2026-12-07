@@ -48,7 +48,10 @@ try {
 
     Copy-Item (Join-Path $root "bin\gateway.cmd") (Join-Path $DistDir "bin")
     Copy-Item (Join-Path $root "bin\gateway.sh") (Join-Path $DistDir "bin")
+    Copy-Item (Join-Path $root "bin\upstream.cmd") (Join-Path $DistDir "bin")
     Copy-Item (Join-Path $root "gateway-cli\target\gateway-cli-0.1.0-all.jar") (Join-Path $DistDir "lib")
+    Copy-Item (Join-Path $root "mock-upstream-server\target\mock-upstream-server-0.1.0.jar") `
+        (Join-Path $DistDir "lib")
     Copy-Item (Join-Path $root "config\gateway.yml") (Join-Path $DistDir "config")
 
     $extension = Join-Path $root "gateway-provider-completion\target\gateway-provider-completion-0.1.0.jar"
