@@ -37,8 +37,13 @@ messages + 可选参数  →  校验 → 选路 → 超时  →  mock（内置�
 ```powershell
 # 在工程根执行
 mvn -B -DskipTests package     # 编译 8 个模块
-mvn -B verify                  # 单元 + 集成 + Checkstyle
+mvn -B verify                  # 单元 + 契约 + Checkstyle
 mvn -B -pl gateway-core test -Dtest=ConfigLoaderTest   # 只跑配置加载
+
+# 构建可运行发行包，并用固定样例演示
+powershell -ExecutionPolicy Bypass -File scripts\build-dist.ps1
+dist\bin\gateway.cmd providers
+dist\bin\gateway.cmd chat --request samples\request.json --json
 ```
 
 
@@ -56,14 +61,29 @@ mvn -B -pl gateway-core test -Dtest=ConfigLoaderTest   # 只跑配置加载
 
 **硬约束**：`gateway-provider-*` 的 pom 不出现 `gateway-core`；`gateway-spi` 不依赖任何实现模块。CI 与 Review 都查这条。
 
-**扩展如何接入**：
+**扩展如何接入**（发行包内操作）：
 
-1. 独立构建：`mvn -B -pl gateway-provider-completion -am -DskipTests package`
-2. 放入插件目录：`Copy-Item gateway-provider-completion\target\gateway-provider-completion-0.1.0.jar plugins\`
-3. 启动本地模拟上游：`java -jar lib\mock-upstream-server-0.1.0-all.jar --port 8099`
-4. 重启网关 → `providers` 从 1 行变 2 行 → `chat --provider completion` 可用
+```powershell
+# 1) 独立构建扩展
+mvn -B -pl gateway-provider-completion -am -DskipTests package
+# 2) 放入发行包的插件目录
+Copy-Item gateway-provider-completion\target\gateway-provider-completion-0.1.0.jar dist\plugins\
+# 3) 启动本地模拟上游（固定端口 8099，配置里的 endpoint 指向它）
+dist\bin\upstream.cmd --port 8099
+# 4) 重启网关（发一次新命令即可），接入前后对比
+dist\bin\gateway.cmd providers
+#   接入前 1 行（mock）；放入 JAR 后 2 行（mock + completion）
+dist\bin\gateway.cmd chat --request samples\request.json --provider completion --json
+```
 
 **是否需要重新打包**：不需要。放入 JAR 后重启即生效，允许重启，不要求热加载。
+
+**固定样例**（`samples/`，只断言稳定字段，`latencyMs`/`requestId` 只校验格式）：
+
+| 样例 | 命令 | 期望稳定字段 |
+| --- | --- | --- |
+| 接入前 | `chat --request samples\request.json --json` | `expected-mock.json` |
+| 接入后 | `chat --request samples\request.json --provider completion --json` | `expected-completion.json` |
 
 **核心源码未改的核验方法**：
 

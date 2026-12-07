@@ -28,6 +28,8 @@ class ChatCommandTest {
             defaultProvider: fake
             requestTimeoutMs: 400
             providers:
+              mock:
+                enabled: false
               fake:
                 enabled: true
               slow:
