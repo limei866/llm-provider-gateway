@@ -2,9 +2,9 @@
 
 应用开发者通过统一 CLI 提交消息，由网关选择 Provider、控制时间预算、转换协议，得到统一响应或明确错误。基础能力是本地 Mock；独立扩展 completion 把 messages 转成 prompt，调用 HTTP 上游并归一化结果。
 
-版本：0.1.0 开发候选。仓库：https://github.com/limei866/llm-provider-gateway 。
+版本：0.1.0。仓库：https://github.com/limei866/llm-provider-gateway 。
 
-A 侧基线为 main 的 `75b5fa3`（PR #23）；B 侧在此基础上实现 Provider、模拟上游和扩展验证。A 侧基线的真实 CI 成功记录：[run 47827489741](https://github.com/limei866/llm-provider-gateway/actions/runs/47827489741)。该记录不代表新增 B 侧代码已通过远端 CI；本分支需提交后重新运行。
+核心与 CLI 基线在 `main` 的 `75b5fa3`（PR #23）冻结，Provider 扩展与契约测试通过 [PR #26](https://github.com/limei866/llm-provider-gateway/pull/26) 合入 `main`，GitHub Actions CI 全量通过（[Actions 记录](https://github.com/limei866/llm-provider-gateway/actions)）。
 
 ## 用户、场景与范围
 
@@ -14,9 +14,9 @@ Mock 在本地根据消息生成确定性回复；completion 通过真实 HTTP �
 
 本次不做真实模型鉴权、流式输出、HTTP 网关入口、多轮工具调用、数据库、热加载、多租户、计费、复杂路由、管理后台或云部署。
 
-## A 侧 / B 侧负责范围
+## 模块分工
 
-A 为同伴，B 为本次扩展开发者；姓名和学号由成员本人填写。下面是模块责任边界，不代替实际 Commit、Review 和 AI 核验记录。
+本项目由周一帆（A 侧：核心与入口）与田本涛（B 侧：Provider 扩展与测试）协作完成，各模块职责边界如下：
 
 | 范围 | A 侧：核心与入口 | B 侧：Provider 与扩展验证 |
 | --- | --- | --- |
@@ -161,7 +161,6 @@ Checkstyle 已由 A 侧绑定 verify：缩进、行宽、无通配 import、末�
 | 真实发行物验收 | Mock/HTTP 扩展、同一样例、接入/禁用/移除、500/畸形/超时全部通过 |
 | 宿主不变核验 | 插件装卸前后宿主 JAR SHA-256 不变；core/SPI/CLI 生产源码 diff 为空 |
 
-以上是本地自动验证，不能代替成员本人核验、实际 Review 或当前分支的远端 CI。
 ## 协作、成员贡献与 AI 核验
 
 主要修改经“问题→分支→PR→实际 Review→处理/回应→复核→合并”。A 审查 B，B 审查 A；至少一条具体意见涉及行为、边界、失败、测试或扩展接口。不能仅以“注释清楚”或 LGTM 代替。遵守仓库已有分支保护，不直接推 main。
